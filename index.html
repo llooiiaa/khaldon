@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>خلدون سنتر</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;600;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+:root{
+  --main:#ff5c00;
+  --bg:#f5f5f5;
+  --dark:#111;
+}
+
+/* DARK MODE */
+body.dark{
+  --bg:#0f0f0f;
+  background:#0f0f0f;
+  color:#fff;
+}
+
+body{
+margin:0;
+font-family:Cairo;
+background:var(--bg);
+transition:.3s;
+}
+
+/* ================= SPLASH ================= */
+#splash{
+position:fixed;
+width:100%;
+height:100%;
+background:linear-gradient(120deg,#ff5c00,#ff8a00,#000);
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+color:#fff;
+z-index:999;
+animation:move 6s infinite alternate;
+}
+
+@keyframes move{
+0%{filter:hue-rotate(0deg)}
+100%{filter:hue-rotate(60deg)}
+}
+
+#splash h1{
+font-size:40px;
+animation:float 2s infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(0)}
+50%{transform:translateY(-10px)}
+100%{transform:translateY(0)}
+}
+
+/* ================= AUTH ================= */
+#auth,#otp,#app{display:none;padding:20px}
+
+input,select{
+width:100%;
+padding:10px;
+margin:5px 0;
+}
+
+/* ================= HEADER ================= */
+header{
+display:flex;
+justify-content:space-between;
+padding:10px;
+background:#fff;
+position:sticky;
+top:0;
+border-bottom:1px solid #ddd;
+}
+
+/* ================= SIDEBAR ================= */
+#sidebar{
+position:fixed;
+right:-260px;
+top:0;
+width:250px;
+height:100%;
+background:#fff;
+padding:10px;
+transition:.3s;
+box-shadow:0 0 10px #ddd;
+}
+#sidebar.active{right:0}
+
+/* ================= PRODUCTS ================= */
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+gap:10px;
+padding:10px;
+}
+
+.card{
+background:#fff;
+padding:10px;
+border-radius:10px;
+transition:.3s;
+border:1px solid #eee;
+}
+
+.card:hover{
+transform:scale(1.05);
+box-shadow:0 0 10px #ccc;
+}
+
+.card img{width:100%}
+
+.btn{
+background:var(--main);
+color:#fff;
+border:none;
+padding:8px;
+width:100%;
+cursor:pointer;
+margin-top:5px;
+}
+
+/* ================= SECTIONS ================= */
+section{display:none}
+.active{display:block}
+
+/* ================= CART ================= */
+#cart{
+position:fixed;
+right:-320px;
+top:0;
+width:300px;
+height:100%;
+background:#fff;
+padding:10px;
+transition:.3s;
+overflow:auto;
+}
+#cart.active{right:0}
+
+/* ================= SETTINGS ================= */
+#settingsBox{
+position:fixed;
+left:10px;
+bottom:10px;
+background:#fff;
+padding:10px;
+width:200px;
+border-radius:10px;
+box-shadow:0 0 10px #ddd;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ================= SPLASH ================= -->
+<div id="splash">
+<h1>🔥 خلدون سنتر</h1>
+<p>أفضل متجر رجالي في الأردن</p>
+<button class="btn" onclick="start()">ابدأ الآن</button>
+</div>
+
+<!-- ================= AUTH ================= -->
+<div id="auth">
+<h2>تسجيل الدخول</h2>
+<input id="user" placeholder="اسم المستخدم">
+<input id="pass" type="password" placeholder="كلمة المرور">
+<button class="btn" onclick="sendOTP()">إرسال رمز</button>
+</div>
+
+<!-- ================= OTP ================= -->
+<div id="otp">
+<h2>رمز التحقق</h2>
+<p id="code"></p>
+<input id="otpInput" placeholder="أدخل الرمز">
+<button class="btn" onclick="verify()">دخول</button>
+</div>
+
+<!-- ================= APP ================= -->
+<div id="app">
+
+<header>
+<div>🔥 خلدون سنتر</div>
+<div>
+<i class="fa fa-bars" onclick="toggleSidebar()"></i>
+</div>
+</header>
+
+<!-- SIDEBAR -->
+<div id="sidebar">
+<p onclick="go('home')">🏠 الرئيسية</p>
+<p onclick="go('products')">🛍️ المنتجات</p>
+<p onclick="go('offers')">🔥 العروض</p>
+<p onclick="go('wishlist')">❤️ المفضلة</p>
+<p onclick="go('cartPage')">🛒 السلة</p>
+<p onclick="go('checkout')">💳 الدفع</p>
+<p onclick="go('settings')">⚙️ الإعدادات</p>
+</div>
+
+<!-- HOME -->
+<section id="home" class="active">
+<div class="grid" id="homeBox"></div>
+</section>
+
+<!-- PRODUCTS -->
+<section id="products">
+<div class="grid" id="productsBox"></div>
+</section>
+
+<!-- OFFERS -->
+<section id="offers">
+<h2>🔥 عروض قوية</h2>
+<div id="count"></div>
+<div class="grid" id="offersBox"></div>
+</section>
+
+<!-- WISHLIST -->
+<section id="wishlist">
+<div id="wishBox"></div>
+</section>
+
+<!-- CART -->
+<section id="cartPage">
+<div id="cartBox"></div>
+</section>
+
+<!-- CHECKOUT -->
+<section id="checkout">
+<h2>الدفع 💳</h2>
+<input placeholder="الاسم">
+<input placeholder="العنوان">
+<input placeholder="رقم البطاقة">
+<button class="btn">تأكيد الطلب</button>
+</section>
+
+<!-- SETTINGS -->
+<section id="settings">
+<h3>الإعدادات ⚙️</h3>
+
+<label>حجم الخط</label>
+<input type="range" min="12" max="25" onchange="font(this.value)">
+
+<label>الوضع</label>
+<button class="btn" onclick="toggleDark()">تبديل الوضع (فاتح/داكن)</button>
+
+<button class="btn" onclick="logout()">تسجيل خروج</button>
+</section>
+
+</div>
+
+<!-- CART -->
+<div id="cart"></div>
+
+<script>
+
+let otp="";
+let cart=[];
+let wish=[];
+
+/* 🔥 50 PRODUCT */
+let products=[];
+for(let i=1;i<=50;i++){
+products.push({
+id:i,
+name:"منتج رجالي "+i,
+price:Math.floor(Math.random()*25+5),
+img:"https://picsum.photos/200?"+i
+});
+}
+
+/* SPLASH */
+function start(){
+document.getElementById("splash").style.display="none";
+document.getElementById("auth").style.display="block";
+}
+
+/* LOGIN OTP */
+function sendOTP(){
+otp=Math.floor(1000+Math.random()*9000);
+alert("رمزك: "+otp);
+document.getElementById("auth").style.display="none";
+document.getElementById("otp").style.display="block";
+document.getElementById("code").innerText="رمز: "+otp;
+}
+
+function verify(){
+let v=document.getElementById("otpInput").value;
+if(v==otp){
+document.getElementById("otp").style.display="none";
+document.getElementById("app").style.display="block";
+render();
+}
+}
+
+/* RENDER */
+function render(){
+let box=document.getElementById("productsBox");
+let home=document.getElementById("homeBox");
+let offers=document.getElementById("offersBox");
+
+box.innerHTML=""; home.innerHTML=""; offers.innerHTML="";
+
+products.forEach(p=>{
+let html=`
+<div class="card">
+<img src="${p.img}">
+<h4>${p.name}</h4>
+<p>${p.price} دينار</p>
+<button class="btn" onclick="add(${p.id})">إضافة</button>
+</div>`;
+
+box.innerHTML+=html;
+home.innerHTML+=html;
+offers.innerHTML+=html;
+});
+}
+
+/* CART */
+function add(id){
+let p=products.find(x=>x.id==id);
+cart.push(p);
+renderCart();
+}
+
+function renderCart(){
+let box=document.getElementById("cart");
+box.innerHTML="<h3>السلة</h3>";
+cart.forEach(c=>{
+box.innerHTML+=`<p>${c.name} - ${c.price}</p>`;
+});
+}
+
+/* NAV */
+function go(id){
+document.querySelectorAll("section").forEach(s=>s.classList.remove("active"));
+document.getElementById(id).classList.add("active");
+}
+
+/* SIDEBAR */
+function toggleSidebar(){
+document.getElementById("sidebar").classList.toggle("active");
+}
+
+/* SETTINGS */
+function font(v){
+document.body.style.fontSize=v+"px";
+}
+
+function toggleDark(){
+document.body.classList.toggle("dark");
+}
+
+function logout(){
+location.reload();
+}
+
+/* TIMER */
+setInterval(()=>{
+document.getElementById("count").innerText="🔥 عروض تنتهي قريباً";
+},1000);
+
+render();
+
+</script>
+
+</body>
+</html>
